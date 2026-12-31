@@ -1,0 +1,31 @@
+[package]
+name = "calendar-callofdragons"
+description = "Calendar Callofdragons: widget lịch sự kiện Call of Dragons nhiều server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+calendar-core = { path = "../crates/calendar-core" }
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-notification = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-window-state = "2"
+serde.workspace = true
+serde_json.workspace = true
+tokio = { version = "1", features = ["sync", "time", "macros"] }
+# Chỉ cần giải mã WAV cho tiếng chuông, tắt các codec khác cho nhẹ
+rodio = { version = "0.20", default-features = false, features = ["wav"] }
+# Đồng bộ cloud (Cloudflare Worker): rustls (ring) thay cho OpenSSL, không kéo thư viện TLS của hệ thống
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+# Chỉ dùng để in giờ máy trong nội dung toast
+
+# Hạ mức dùng bộ nhớ WebView2 khi cửa sổ ẩn. Phải cùng phiên bản với wry/tauri đang dùng
+# (Cargo.lock: webview2-com 0.39.1, windows-core 0.62.2), nếu không kiểu COM sẽ lệch nhau
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows-core = "0.62"

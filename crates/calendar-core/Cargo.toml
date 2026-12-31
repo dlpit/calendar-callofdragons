@@ -1,0 +1,12 @@
+[package]
+name = "calendar-core"
+description = "Logic thuần của Calendar Callofdragons: lặp lịch, nhắc việc, SQLite. Không phụ thuộc Tauri nên test được độc lập."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+rusqlite.workspace = true

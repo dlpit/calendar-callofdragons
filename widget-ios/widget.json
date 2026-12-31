@@ -1,0 +1,37 @@
+{"skill": "97be1c24.a68a80cf", 
+  "harness": "1.1",
+  "name": "Lịch Kingdom",
+  "prompt": "Widget Home Screen hiển thị lịch sự kiện Call of Dragons từ Calendar Callofdragons (feed công khai GET /widget/upcoming trên Cloudflare Worker). Layout C kết hợp: Small = đếm ngược tới mốc kế tiếp, Medium = mốc kế tiếp bên trái + 2 dòng bên phải, Large = mốc kế tiếp ở trên + danh sách có trang, kèm Lock Screen. Nếu nhiều sự kiện trùng đúng một mốc giờ thì hiện nhãn gọn kiểu '+N cùng giờ'. Đồng bộ Flat Design với widget PC: nền tối, badge màu server, rõ giờ VN (UTC+7) và giờ UTC. Chọn server trong cài đặt widget.",
+  "look": {
+    "level": 3,
+    "style": "Kingdom schedule board",
+    "idea": "Sự kiện kế tiếp, còn bao lâu, giờ VN và UTC",
+    "hero": "Đồng hồ đếm ngược tự chạy dưới badge server và tên sự kiện",
+    "archetype": "color-coded list",
+    "palette": "nền tối #121620, chữ #EDF1F7, badge màu server, nhấn #2FB8A6",
+    "type": "default, đếm ngược 34 (20 medium, 17 small), dòng 15 trên 13"
+  },
+  "hosts": [
+    "calendar-callofdragons.example.workers.dev"
+  ],
+  "location": false,
+  "settings": [],
+  "connector": null,
+  "updates": [
+    {
+      "kind": "poll",
+      "origin": "inferred",
+      "minutes": 30
+    },
+    {
+      "kind": "clock",
+      "origin": "inferred",
+      "every": "second"
+    },
+    {
+      "kind": "clock",
+      "origin": "inferred",
+      "every": 60
+    }
+  ]
+}

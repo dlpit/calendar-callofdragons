@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Calendar Callofdragons",
+  "mainBinaryName": "calendar-callofdragons",
+  "version": "0.6.0",
+  "identifier": "vn.mzi.calendar-callofdragons",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "widget",
+        "url": "widget.html",
+        "title": "Calendar Callofdragons",
+        "width": 340,
+        "height": 420,
+        "resizable": false,
+        "maximizable": false,
+        "minimizable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "skipTaskbar": true,
+        "visible": false,
+        "focus": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "shortDescription": "Calendar Callofdragons: lịch sự kiện Call of Dragons nhiều server",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "displayLanguageSelector": false,
+        "installerHooks": "./windows/hooks.nsh"
+      }
+    },
+    "publisher": "Mzi",
+    "copyright": "© 2026 Mzi",
+    "category": "Productivity",
+    "longDescription": "Widget desktop nhẹ để theo dõi lịch sự kiện Call of Dragons trên nhiều server: nhắc việc kèm chuông, timeline xương cá, xem tuần/tháng và ghi chú nhanh."
+  }
+}

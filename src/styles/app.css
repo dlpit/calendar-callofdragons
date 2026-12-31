@@ -1,0 +1,184 @@
+@import 'tailwindcss';
+
+/* Font nhúng local, unicode-range chỉ tải phần chữ cần (latin, latin-ext, tiếng Việt) */
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow-semi-condensed/500.css';
+@import '@fontsource/barlow-semi-condensed/600.css';
+
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+/* Token trỏ vào biến runtime để đổi theme không cần build lại */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ground-dim: var(--ground-dim);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-invert: var(--invert);
+  --color-on-invert: var(--on-invert);
+  --color-danger: var(--danger);
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-num: 'Barlow Semi Condensed', 'Barlow', sans-serif;
+  --radius-window: 12px;
+  --radius-panel: 8px;
+  --radius-tick: 5px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root,
+[data-theme='dark'] {
+  --ground: #131b2c;
+  --ground-rgb: 19 27 44;
+  --ground-dim: #161f31;
+  --surface: #1b2539;
+  --raised: #24304a;
+  --line: #2e3b57;
+  --line-strong: #5b6b8a;
+  --ink: #ecf0f6;
+  --ink-2: #a3afc5;
+  --invert: #ecf0f6;
+  --on-invert: #131b2c;
+  --danger: #f0605d;
+  /* Màu tuyến: nền mã tuyến (chữ luôn là --chip-ink) và nét trên trục */
+  --s1: #f2b33d; --s2: #2fb8a6; --s3: #f0605d; --s4: #5b9bff;
+  --s5: #a88bfa; --s6: #8bc34a; --s7: #f27bb5; --s8: #5cc8e8;
+  --s1-ink: var(--s1); --s2-ink: var(--s2); --s3-ink: var(--s3); --s4-ink: var(--s4);
+  --s5-ink: var(--s5); --s6-ink: var(--s6); --s7-ink: var(--s7); --s8-ink: var(--s8);
+  --chip-ink: #131b2c;
+  --tick-ink: #131b2c;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --ground: #f4f6f9;
+  --ground-rgb: 244 246 249;
+  --ground-dim: #eef1f5;
+  --surface: #ffffff;
+  --raised: #e6ebf2;
+  --line: #dde3ec;
+  --line-strong: #8d99ae;
+  --ink: #131b2c;
+  --ink-2: #4c586f;
+  --invert: #131b2c;
+  --on-invert: #f4f6f9;
+  --danger: #c9302c;
+  /* Nét trên nền sáng dùng bản tối hơn để đạt ≥ 3:1 */
+  --s1-ink: #b7791f; --s2-ink: #0f8c7e; --s3-ink: #d23f3c; --s4-ink: #2f6fe0;
+  --s5-ink: #7b5ce0; --s6-ink: #5a8f22; --s7-ink: #c9488a; --s8-ink: #1c8db3;
+  --tick-ink: #ffffff;
+  color-scheme: light;
+}
+
+/* Gạch ngang tiêu đề khi tick: chạy bằng scaleX thay vì text-decoration để animate được */
+@utility strike {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 55%;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms var(--ease-out);
+  }
+}
+@utility strike-on {
+  &::after {
+    transform: scaleX(1);
+  }
+}
+
+@utility num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    height: 100%;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: hidden;
+  }
+  #app {
+    height: 100%;
+  }
+  /* Widget là cửa sổ trong suốt: nền nằm ở khối nội dung, không ở body */
+  html.widget,
+  html.widget body,
+  html.widget #app {
+    background: transparent;
+    height: auto;
+  }
+  input,
+  textarea,
+  select {
+    user-select: text;
+    -webkit-user-select: text;
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--s4);
+    outline-offset: 2px;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+/* Mở rộng / thu gọn cửa sổ chính: chỉ transform + opacity */
+@keyframes win-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes win-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.win-in {
+  animation: win-in 320ms var(--ease-out);
+}
+.win-out {
+  animation: win-out 180ms var(--ease-in) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

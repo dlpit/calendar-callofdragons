@@ -1,0 +1,26 @@
+# calendar-callofdragons: đồng bộ + nhắc việc 24/7 cho app Calendar Callofdragons.
+# Secrets nạp bằng `wrangler secret put`, không ghi ở đây:
+#   SYNC_SECRET, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, DISCORD_WEBHOOK_URL
+name = "calendar-callofdragons"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+# Giữ D1 cũ từ thời app tên Mốc: toàn bộ lịch trên cloud nằm ở đây
+database_name = "moc-sync"
+# DEPLOY.bat tự điền id (tìm theo tên) nếu chưa có
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[vars]
+WORKER_NAME = "calendar-callofdragons"
+LOCAL_TZ_OFFSET_MIN = "420"
+LOCAL_TZ_LABEL = "giờ VN"
+
+[observability]
+enabled = true
